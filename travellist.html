@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Destinations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #AFEEEE;
+        }
+        
+        header {
+            text-align: center;
+            background: linear-gradient(50deg, blue, white);
+            color:pink;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        section:nth-child(2) { background: linear-gradient(135deg,  #DDA0DD, white); }
+        section:nth-child(3) { background: linear-gradient(135deg,pink,white); }
+        section:nth-child(4) { background: linear-gradient(135deg, #E8F5E8, #C8E6C9); }
+        section:nth-child(5) { background: linear-gradient(135deg, #FFF0F5, #FFB6C1); }
+        section:nth-child(6) { background: linear-gradient(135deg, #F0E68C, #DDA0DD); }
+        section:nth-child(7) { background: linear-gradient(135deg, #E0FFFF, #AFEEEE); }
+        section:nth-child(8) { background: linear-gradient(135deg, #FFEFD5, #FFDAB9); }
+        
+        h2 {
+            color: #2C3E50;
+            border-bottom: 3px solid #E74C3C;
+            padding-bottom: 10px;
+            margin-top: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        ol {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #3498DB;
+        }
+        
+        ol li {
+            margin: 15px 0;
+            color: #2C3E50;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        ul li {
+            color: #7F8C8D;
+            margin: 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #E8E8E8;
+        }
+        
+        th {
+            background: linear-gradient(45deg, #9B59B6, #8E44AD);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #F8F9FA;
+        }
+        
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .travel-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #3498DB;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            /* Make only images draggable */
+            cursor: grab;
+        }
+        
+        .travel-image:hover {
+            transform: scale(1.05);
+            border-color: #E74C3C;
+        }
+        
+        .travel-image:active, .travel-image.dragging {
+            cursor: grabbing !important;
+        }
+        
+        .drop-zone {
+            border: 3px dashed #E74C3C;
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #FFE5E5, #FFB3BA);
+            margin: 15px 0;
+            border-radius: 10px;
+            color: #C0392B;
+            font-size: 1.2em;
+            font-weight: bold;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .drop-zone.drag-over {
+            background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+            border-color: #27AE60;
+            color: #27AE60;
+            transform: scale(1.02);
+        }
+        
+        .form-group {
+            margin: 20px 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2C3E50;
+            font-size: 1.1em;
+        }
+        
+     
+        
+        #budget-value {
+            display: inline-block;
+            background: #3498DB;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        video, audio {
+            width: 100%;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h3 {
+            color: #8E44AD;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        
+        iframe {
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        footer {
+            text-align: center;
+            background: linear-gradient(45deg, #2C3E50, #4A6741);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        footer p {
+            margin: 0;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+       
+        .travel-image.dragging {
+            opacity: 0.7;
+            transform: rotate(5deg);
+            z-index: 1000;
+            position: relative;
+        }
+        
+       
+        .drop-success {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27AE60;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            z-index: 1001;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <header>
+            <h1>TRAVEL DESTINAION</h1>
+            <p>Explore amazing places around the world</p>
+        </header>
+        
+        <section>
+            <h2>MY 5 TRAVEL DESTINAION</h2>
+            <ol>
+                <li>Paris, France
+                    <ul>
+                        <li>Visit the Eiffel Tower</li>
+                        <li>See the Louvre Museum</li>
+                        <li>Walk along the Seine River</li>
+                        <li>Try French pastries</li>
+                    </ul>
+                </li>
+                
+                <li>Tokyo, Japan
+                    <ul>
+                        <li>Visit temples and shrines</li>
+                        <li>Try sushi and ramen</li>
+                        <li>Experience modern technology</li>
+                        <li>See cherry blossoms</li>
+                    </ul>
+                </li>
+                
+                <li>New York City, USA
+                    <ul>
+                        <li>See the Statue of Liberty</li>
+                        <li>Visit Times Square</li>
+                        <li>Go to Central Park</li>
+                        <li>See a Broadway show</li>
+                    </ul>
+                </li>
+                
+                <li>London, England
+                    <ul>
+                        <li>See Big Ben</li>
+                        <li>Visit the British Museum</li>
+                        <li>Take a ride on the London Eye</li>
+                        <li>Have afternoon tea</li>
+                    </ul>
+                </li>
+                
+                <li>Sydney, Australia
+                    <ul>
+                        <li>See the Opera House</li>
+                        <li>Cross the Harbor Bridge</li>
+                        <li>Visit Bondi Beach</li>
+                        <li>See kangaroos and koalas</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+        
+        <section>
+            <h2>Destination Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Place</th>
+                        <th>Best Time to Visit</th>
+                        <th>Budget</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Paris, France</td>
+                        <td>April - June</td>
+                        <td>$1000 - $2000</td>
+                        <td>5 stars</td>
+                    </tr>
+                    <tr>
+                        <td>Tokyo, Japan</td>
+                        <td>March - May</td>
+                        <td>$1200 - $2500</td>
+                        <td>4.5 stars</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section>
+            <h2>Travel Images</h2>
+            <div class="image-gallery">
+                <img src="https://www.worldatlas.com/r/w960-q80/upload/09/04/49/untitled-design-374.jpg" alt="Paris Eiffel Tower" class="travel-image" draggable="true" data-destination="paris-eiffel-tower">
+                
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=300&h=200&fit=crop" alt="Tokyo city sky" class="travel-image" draggable="true" data-destination="tokyo-cityscape">
+                     
+                <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=300&h=200&fit=crop" alt="New York City buildings" class="travel-image" draggable="true" data-destination="nyc-skyline">
+            </div>
+        </section>
+        
+        <section>
+            <h2>Drop Zone</h2>
+            <div class="drop-zone" id="dropZone">
+                Drop your favorite destination image here! 🎯
+            </div>
+        </section>
+        
+        <section>
+            <h2>Travel Planning Form</h2>
+            <form>
+                <div class="form-group">
+                    <label for="season">Preferred Travel Season:</label>
+                    <select id="season">
+                        <option value="">Choose a season</option>
+                        <option value="spring">Spring</option>
+                        <option value="summer">Summer</option>
+                        <option value="fall">Fall</option>
+                        <option value="winter">Winter</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Planned Trip Date:</label>
+                    <input type="date" id="date">
+                </div>
+                
+                <div class="form-group">
+                    <label for="budget">Budget ($500 - $5000):</label>
+                    <input type="range" id="budget" min="500" max="5000" value="2000">
+                    <span id="budget-value">$2000</span>
+                </div>
+            </form>
+        </section>
+        
+        <section>
+            <h2>Travel Media</h2>
+            
+            
+            <h3>Audio Player</h3>
+            <audio controls loop preload="metadata">
+                
+                <source src="https://commondatastorage.googleapis.com/codeskulptor-assets/Epoq-Lepidoptera.ogg" type="audio/ogg">
+                Your browser does not support the audio element.
+            </audio>
+            
+            <h3>YouTube Video</h3>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/9oZVMcF55tQ?si=99ErYHjLAbPsswm8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </section>
+        
+        <footer>
+            <p>Happy Travels! Explore the world and make memories.</p>
+        </footer>
+    </div>
+
+    <script>
+       
+        document.getElementById('budget').oninput = function() {
+            document.getElementById('budget-value').textContent = '$' + this.value;
+        };
+        
+        
+        let draggedImage = null;
+        
+       
+        function dragStart(e) {
+            draggedImage = e.target;
+            e.target.classList.add('dragging');
+        }
+        
+        
+        function dragEnd(e) {
+            e.target.classList.remove('dragging');
+        }
+        
+       
+        function dragOver(e) {
+            e.preventDefault();
+            document.getElementById('dropZone').classList.add('drag-over');
+        }
+        
+       
+        function dragLeave() {
+            document.getElementById('dropZone').classList.remove('drag-over');
+        }
+        
+        
+        function drop(e) {
+            e.preventDefault();
+            const dropZone = document.getElementById('dropZone');
+            dropZone.classList.remove('drag-over');
+            
+            if (draggedImage) {
+                const destinationName = draggedImage.getAttribute('data-destination') || 'travel image';
+                const displayName = destinationName.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                dropZone.innerHTML = '✨ You dropped: ' + displayName + '! ✨';
+                
+               
+                setTimeout(() => {
+                    dropZone.innerHTML = 'Drop your favorite destination image here! 🎯';
+                }, 3000);
+            }
+        }
+        
+        
+        document.querySelectorAll('.travel-image').forEach(image => {
+            image.ondragstart = dragStart;
+            image.ondragend = dragEnd;
+        });
+        
+        
+        const dropZone = document.getElementById('dropZone');
+        dropZone.ondragover = dragOver;
+        dropZone.ondragleave = dragLeave;
+        dropZone.ondrop = drop;
+    </script>
+</body>
+</html>
